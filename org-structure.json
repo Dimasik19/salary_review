@@ -1,0 +1,24 @@
+{
+  "orgStructure": [
+    { "block": "Блок финансов", "manager2Id": "u-top-1", "managerId": "u-mgr-1", "hrbpId": "u-hr-1" },
+    { "block": "Блок финансов", "manager2Id": "u-top-1", "managerId": "u-mgr-2", "hrbpId": "u-hr-1" },
+    { "block": "Блок закупок", "manager2Id": "u-top-2", "managerId": "u-mgr-3", "hrbpId": "u-hr-2" }
+  ],
+  "employees": [
+    { "id": "e-1", "name": "Петров Алексей", "positionId": "p-1", "salary": 100000, "bonus": 15, "lastRaiseDate": "2024-02-01", "lastRaisePercent": 8, "managerId": "u-mgr-1", "manager2Id": "u-top-1" },
+    { "id": "e-2", "name": "Смирнова Дарья", "positionId": "p-2", "salary": 148000, "bonus": 20, "lastRaiseDate": "2025-01-15", "lastRaisePercent": 6, "managerId": "u-mgr-1", "manager2Id": "u-top-1" },
+    { "id": "e-3", "name": "Ким Андрей", "positionId": "p-3", "salary": 205000, "bonus": 25, "lastRaiseDate": "2024-09-10", "lastRaisePercent": 10, "managerId": "u-mgr-2", "manager2Id": "u-top-1" },
+    { "id": "e-4", "name": "Иванова Марина", "positionId": "p-1", "salary": 92000, "bonus": 10, "lastRaiseDate": "2025-03-01", "lastRaisePercent": 7, "managerId": "u-mgr-1", "manager2Id": "u-top-1" },
+    { "id": "e-5", "name": "Васильев Никита", "positionId": "p-2", "salary": 132000, "bonus": 15, "lastRaiseDate": "2024-11-01", "lastRaisePercent": 5, "managerId": "u-mgr-2", "manager2Id": "u-top-1" },
+    { "id": "e-6", "name": "Орлова Екатерина", "positionId": "p-3", "salary": 218000, "bonus": 25, "lastRaiseDate": "2025-06-01", "lastRaisePercent": 9, "managerId": "u-mgr-1", "manager2Id": "u-top-1" },
+    { "id": "e-7", "name": "Громов Павел", "positionId": "p-4", "salary": 315000, "bonus": 30, "lastRaiseDate": "2024-08-01", "lastRaisePercent": 12, "managerId": "u-mgr-2", "manager2Id": "u-top-1" },
+    { "id": "e-8", "name": "Лебедева Ольга", "positionId": "p-2", "salary": 155000, "bonus": 20, "lastRaiseDate": "2025-02-01", "lastRaisePercent": 6, "managerId": "u-mgr-1", "manager2Id": "u-top-1" },
+    { "id": "e-9", "name": "Мельников Артём", "positionId": "p-1", "salary": 108000, "bonus": 15, "lastRaiseDate": "2024-12-01", "lastRaisePercent": 4, "managerId": "u-mgr-2", "manager2Id": "u-top-1" },
+    { "id": "e-10", "name": "Сафонова Полина", "positionId": "p-3", "salary": 236000, "bonus": 25, "lastRaiseDate": "2025-04-01", "lastRaisePercent": 8, "managerId": "u-mgr-3", "manager2Id": "u-top-2" },
+    { "id": "e-11", "name": "Зайцев Денис", "positionId": "p-5", "salary": 520000, "bonus": 40, "lastRaiseDate": "2024-10-01", "lastRaisePercent": 10, "managerId": "u-mgr-3", "manager2Id": "u-top-2" },
+    { "id": "e-12", "name": "Назарова Виктория", "positionId": "p-2", "salary": 141000, "bonus": 15, "lastRaiseDate": "2025-05-01", "lastRaisePercent": 5, "managerId": "u-mgr-3", "manager2Id": "u-top-2" },
+    { "id": "e-13", "name": "Мария Орлова", "positionId": "p-4", "salary": 340000, "bonus": 30, "lastRaiseDate": "2025-02-01", "lastRaisePercent": 7, "managerId": "u-top-1", "manager2Id": "u-top-1", "userId": "u-mgr-1" },
+    { "id": "e-14", "name": "Сергей Павлов", "positionId": "p-4", "salary": 335000, "bonus": 30, "lastRaiseDate": "2024-12-01", "lastRaisePercent": 6, "managerId": "u-top-1", "manager2Id": "u-top-1", "userId": "u-mgr-2" },
+    { "id": "e-15", "name": "Дмитрий Романов", "positionId": "p-4", "salary": 330000, "bonus": 30, "lastRaiseDate": "2025-01-01", "lastRaisePercent": 6, "managerId": "u-top-2", "manager2Id": "u-top-2", "userId": "u-mgr-3" }
+  ]
+}

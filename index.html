@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Salary Review</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <button id="brandThemeToggle" class="brand" type="button" aria-label="Переключить дизайн">
+        <img class="brand-logo brand-logo-el5" src="logo/logo_el5.svg" alt="EL5" />
+        <img class="brand-logo brand-logo-agr" src="logo/agr.jpg" alt="AGR Automotive Group" />
+        <span class="brand-text">Salary Review</span>
+      </button>
+      <div class="session-panel">
+        <label for="roleSelect">Роль</label>
+        <select id="roleSelect"></select>
+        <label for="userSelect">Пользователь</label>
+        <select id="userSelect"></select>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-band">
+        <div>
+          <p class="eyebrow">Управление компенсациями</p>
+          <h1>Согласование повышений зарплат</h1>
+        </div>
+        <div class="hero-metrics" aria-label="Ключевые показатели">
+          <div>
+            <span id="metricInReview">0</span>
+            <small>на согласовании</small>
+          </div>
+          <div>
+            <span id="metricApproved">0</span>
+            <small>согласовано</small>
+          </div>
+          <div>
+            <span id="metricOverspend">0</span>
+            <small>отклонено</small>
+          </div>
+        </div>
+      </section>
+
+      <nav class="tabs" aria-label="Разделы">
+        <button class="tab is-active" data-tab="requests">Заявки</button>
+        <button class="tab" data-tab="create">Новая заявка</button>
+        <button class="tab" data-tab="drafts">Черновики</button>
+        <button class="tab" data-tab="settings">Настройки</button>
+      </nav>
+
+      <section id="requestsTab" class="tab-panel is-active">
+        <div class="toolbar">
+          <div class="filters">
+            <input id="dateFilter" type="date" aria-label="Фильтр по дате" />
+            <input id="employeeFilter" type="search" placeholder="Сотрудник" aria-label="Фильтр по сотруднику" />
+            <select id="statusFilter" aria-label="Фильтр по статусу"></select>
+            <select id="reasonFilter" aria-label="Фильтр по причине"></select>
+          </div>
+          <button id="exportCsvBtn" class="button secondary">CSV</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Дата</th>
+                <th>Сотрудник</th>
+                <th>Причина</th>
+                <th>Новая должность</th>
+                <th>%</th>
+                <th>Бюджет</th>
+                <th>Этапы</th>
+                <th>Статус</th>
+                <th>PDF</th>
+              </tr>
+            </thead>
+            <tbody id="requestRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="createTab" class="tab-panel">
+        <form id="requestForm" class="work-surface">
+          <div class="form-grid request-meta">
+            <div class="field">
+              <label for="employeeInput">Сотрудник</label>
+              <select id="employeeInput" required></select>
+            </div>
+            <div class="field">
+              <label for="reasonInput">Причина изменения</label>
+              <select id="reasonInput" required></select>
+            </div>
+            <div class="field">
+              <label for="changeDateInput">Дата изменения</label>
+              <input id="changeDateInput" type="date" required />
+            </div>
+          </div>
+
+          <div class="conditions-grid">
+            <section class="condition-column current-conditions" aria-label="Текущие условия">
+              <div class="condition-head">
+                <p class="eyebrow">Текущие условия</p>
+                <h2 id="currentEmployeeName">Сотрудник</h2>
+              </div>
+              <div class="condition-list">
+                <div class="condition-row">
+                  <label for="currentPositionInput">Должность</label>
+                  <select id="currentPositionInput" required></select>
+                </div>
+                <div class="condition-row">
+                  <label for="currentGradeInput">Грейд</label>
+                  <select id="currentGradeInput" required></select>
+                </div>
+                <div class="condition-row">
+                  <label for="currentSalaryInput">Текущий оклад</label>
+                  <input id="currentSalaryInput" type="text" inputmode="numeric" required />
+                </div>
+                <div class="condition-row">
+                  <label for="currentBonusInput">% бонуса</label>
+                  <input id="currentBonusInput" type="number" min="0" max="200" step="1" required />
+                </div>
+                <div class="condition-row total-row">
+                  <label for="currentTotalCashInput">Итого за год</label>
+                  <input id="currentTotalCashInput" type="text" readonly />
+                </div>
+                <div class="condition-row">
+                  <label for="currentCompaInput">% Compa-ratio</label>
+                  <input id="currentCompaInput" type="text" readonly />
+                </div>
+              </div>
+            </section>
+
+            <section class="condition-column new-conditions" aria-label="Новые условия">
+              <div class="condition-head">
+                <p class="eyebrow">Новые условия</p>
+                <h2>После изменения</h2>
+              </div>
+              <div class="condition-list">
+                <div class="condition-row">
+                  <label for="newPositionInput">Новая должность</label>
+                  <select id="newPositionInput" required></select>
+                </div>
+                <div class="condition-row">
+                  <label for="newGradeInput">Новый грейд</label>
+                  <select id="newGradeInput" required></select>
+                </div>
+                <div class="condition-row">
+                  <label for="newSalaryInput">Новый оклад, Gross</label>
+                  <div>
+                    <input id="newSalaryInput" type="text" inputmode="numeric" required />
+                    <small id="salaryRaiseText" class="inline-calc">Повышение оклада: 0%</small>
+                  </div>
+                </div>
+                <div class="condition-row">
+                  <label for="newBonusInput">Новый % бонуса</label>
+                  <input id="newBonusInput" type="number" min="0" max="200" step="1" required />
+                </div>
+                <div class="condition-row total-row">
+                  <label for="newTotalCashInput">Общий доход за год</label>
+                  <div>
+                    <input id="newTotalCashInput" type="text" readonly />
+                    <small id="totalCashRaiseText" class="inline-calc">Повышение: 0%</small>
+                  </div>
+                </div>
+                <div class="condition-row">
+                  <label for="newCompaInput">Новый Compa-ratio</label>
+                  <input id="newCompaInput" type="text" readonly />
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <section id="largeRaiseCommentBlock" class="large-raise-block is-hidden">
+            <div class="field">
+              <label for="largeRaiseCommentInput" id="outOfPolicyLabel">Обоснование повышения вне правил</label>
+              <textarea id="largeRaiseCommentInput" rows="3"></textarea>
+            </div>
+          </section>
+
+          <section class="budget-block" aria-label="Влияние на бюджет">
+            <div class="condition-head">
+              <p class="eyebrow">Влияние на бюджет</p>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="budgetTypeInput">Тип влияния</label>
+                <select id="budgetTypeInput" required></select>
+              </div>
+              <div class="field">
+                <label>Период</label>
+                <div id="budgetPeriod" class="readonly-value">-</div>
+              </div>
+              <div id="replacementFields" class="replacement-grid is-hidden">
+                <div class="field">
+                  <label for="replacementNameInput">ФИО заменяемого сотрудника</label>
+                  <input id="replacementNameInput" type="text" />
+                </div>
+                <div class="field">
+                  <label for="replacementSalaryInput">Оклад заменяемого</label>
+                  <input id="replacementSalaryInput" type="text" inputmode="numeric" />
+                </div>
+                <div class="field">
+                  <label for="replacementBonusInput">% бонуса заменяемого</label>
+                  <input id="replacementBonusInput" type="number" min="0" max="200" step="1" />
+                </div>
+              </div>
+            </div>
+            <div class="budget-calculations">
+              <div>
+                <h3>Расчёт абсолютного влияния</h3>
+                <dl>
+                  <div><dt>Рост в месяц</dt><dd id="absoluteMonthlyImpact">0</dd></div>
+                  <div><dt>Рост за период</dt><dd id="absolutePeriodImpact">0</dd></div>
+                  <div><dt>С учётом премии</dt><dd id="absoluteTotalImpact">0</dd></div>
+                </dl>
+              </div>
+              <div>
+                <h3>Расчёт влияния на бюджет</h3>
+                <dl>
+                  <div><dt>Отклонение от midpoint в месяц</dt><dd id="budgetMonthlyImpact">0</dd></div>
+                  <div><dt>Отклонение за период</dt><dd id="budgetPeriodImpact">0</dd></div>
+                  <div><dt>С учётом премии</dt><dd id="budgetTotalImpact">0</dd></div>
+                </dl>
+              </div>
+            </div>
+          </section>
+
+          <section class="approval-preview">
+            <div class="condition-head">
+              <p class="eyebrow">Согласование</p>
+              <h2>Кто согласовывает заявку</h2>
+            </div>
+            <div id="approvalPreviewRows" class="approval-preview-rows"></div>
+          </section>
+
+          <section class="large-raise-block hrbp-comment-block">
+            <div class="field">
+              <div class="label-with-help">
+                <label for="hrbpLaunchCommentInput">Комментарий HR BP при запуске</label>
+                <button class="help-tooltip" type="button" aria-label="Подсказка по комментарию HR BP">
+                  ?
+                  <span class="help-tooltip-text" role="tooltip">Необходимо дать общее обоснование пересмотра заработной платы, прокомментировать результативность сотрудника в последние годы и лояльность, дать информацию, в случае, если сотрудник состоит в кадровом резерве компании и отразить другие его заслуги или критические компетенции</span>
+                </button>
+              </div>
+              <textarea id="hrbpLaunchCommentInput" rows="3" placeholder="Необходимо дать общее обоснование пересмотра заработной платы, прокомментировать результативность сотрудника а последние годы и лояльность, дать информацию, в случае, если сотрудник состоит в кадровом резерве компании и отразить другие его заслуги или критические компетенции"></textarea>
+            </div>
+          </section>
+
+          <div class="actions">
+            <button type="button" id="saveDraftBtn" class="button secondary">Сохранить черновик</button>
+            <button type="submit" class="button primary">Отправить на согласование</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="draftsTab" class="tab-panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Дата</th>
+                <th>Сотрудник</th>
+                <th>Причина</th>
+                <th>Новая должность</th>
+                <th>%</th>
+                <th>Бюджет</th>
+                <th>Статус</th>
+              </tr>
+            </thead>
+            <tbody id="draftRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="settingsTab" class="tab-panel">
+        <div class="work-surface">
+          <div class="settings-section">
+            <div class="settings-section-head">
+              <div>
+                <p class="eyebrow">Согласование</p>
+                <h2>Оргструктура</h2>
+              </div>
+              <button id="exportStructureBtn" class="button secondary" type="button">Выгрузить структуру</button>
+            </div>
+            <div class="settings-grid">
+              <div class="setting-row full-row org-structure-row">
+                <div class="table-wrap">
+                  <table aria-label="Оргструктура согласования">
+                    <thead>
+                      <tr>
+                        <th>Блок</th>
+                        <th>Руководитель блока</th>
+                        <th>Прямой руководитель</th>
+                        <th>HR BP</th>
+                      </tr>
+                    </thead>
+                    <tbody id="orgStructureRows"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <div class="settings-section-head">
+              <div>
+                <p class="eyebrow">Справочник</p>
+                <h2>Midpoint по грейдам</h2>
+              </div>
+              <div class="field year-filter">
+                <label for="midpointYearInput">Год</label>
+                <select id="midpointYearInput"></select>
+              </div>
+            </div>
+            <div class="midpoint-layout">
+              <div class="table-wrap compact-table">
+                <table>
+                  <thead>
+                  <tr>
+                    <th>Грейд</th>
+                    <th>MIN</th>
+                    <th>Midpoint</th>
+                    <th>MAX</th>
+                  </tr>
+                  </thead>
+                  <tbody id="midpointRows"></tbody>
+                </table>
+              </div>
+              <div id="midpointChart" class="midpoint-chart" aria-label="Диаграмма midpoint по грейдам"></div>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <div class="settings-section-head">
+              <div>
+                <p class="eyebrow">Правила</p>
+                <h2>Остальные настройки</h2>
+              </div>
+            </div>
+            <div class="settings-grid">
+              <div class="setting-row full-row">
+                <label class="checkbox-field">
+                  <input id="firstDayOnlyInput" type="checkbox" />
+                  <span>Повышения только с 1 числа месяца</span>
+                </label>
+                <p class="muted">Если настройка включена, дата изменения в новой заявке автоматически приводится к ближайшему доступному первому числу месяца.</p>
+              </div>
+              <div class="setting-row full-row">
+                <div class="field">
+                  <label for="highGradeInput">Порог высокого грейда</label>
+                  <select id="highGradeInput"></select>
+                </div>
+                <p class="muted">Для заявок с текущим или новым грейдом не ниже порога автоматически добавляются этапы руководителя блока и HR Директора.</p>
+              </div>
+              <div class="setting-row full-row">
+                <div class="field">
+                  <label for="largeRaiseThresholdInput">Порог большого повышения, %</label>
+                  <input id="largeRaiseThresholdInput" type="number" min="0" max="300" step="1" />
+                </div>
+                <p class="muted">Если повышение оклада выше порога, форма требует комментарий с причиной такого изменения.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <aside id="detailDrawer" class="drawer" aria-hidden="true">
+      <div class="drawer-card">
+        <div class="drawer-head">
+          <div>
+            <p class="eyebrow">Карточка заявки</p>
+            <h2 id="detailTitle">Заявка</h2>
+          </div>
+          <button id="closeDrawerBtn" class="icon-button" aria-label="Закрыть">×</button>
+        </div>
+        <div id="detailBody"></div>
+      </div>
+    </aside>
+
+    <script src="app.js"></script>
+  </body>
+</html>
