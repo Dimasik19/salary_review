@@ -28,32 +28,34 @@ const budgetOptions = {
 
 const grades = ['12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22'];
 const defaultHighGrade = '18';
+const midpointDefaultsVersion = '2026-grades-v3';
 const defaultMidpointsByYear = {
   2026: {
-    12: 80000,
-    13: 100000,
-    14: 120000,
-    15: 150000,
-    16: 210000,
-    17: 260000,
-    18: 320000,
-    19: 390000,
-    20: 480000,
-    21: 590000,
-    22: 720000,
+    12: 104000,
+    13: 131000,
+    14: 169000,
+    15: 219000,
+    16: 280000,
+    17: 352000,
+    18: 470000,
+    19: 600000,
+    20: 733000,
+    21: 941000,
+    22: 1139000,
   },
   2025: {
-    12: 74000,
-    13: 94000,
-    14: 112000,
-    15: 140000,
-    16: 198000,
-    17: 245000,
-    18: 300000,
-    19: 365000,
-    20: 450000,
-    21: 555000,
-    22: 680000,
+    // 10% ниже уровней 2026 года, с округлением до ближайшей 1 000.
+    12: 94000,
+    13: 118000,
+    14: 152000,
+    15: 197000,
+    16: 252000,
+    17: 317000,
+    18: 423000,
+    19: 540000,
+    20: 660000,
+    21: 847000,
+    22: 1025000,
   },
 };
 const currentMidpointYear = '2026';
@@ -67,7 +69,7 @@ const users = [
   { id: 'u-top-1', name: 'Олег Кузнецов', role: 'manager2' },
   { id: 'u-top-2', name: 'Наталья Егорова', role: 'manager2' },
   { id: 'u-cb-1', name: 'Елена Соколова', role: 'cb' },
-  { id: 'u-hrd-1', name: 'Михаил Верещагин', role: 'hrd' },
+  { id: 'u-hrd-1', name: 'Краснов Андрей', role: 'hrd' },
 ];
 
 const defaultOrgStructure = [
@@ -231,6 +233,12 @@ function loadState() {
       ...defaultMidpointsByYear,
       ...(parsed.midpointsByYear || {}),
     };
+    if (parsed.midpointDefaultsVersion !== midpointDefaultsVersion) {
+      Object.entries(defaultMidpointsByYear).forEach(([year, midpoints]) => {
+        parsed.midpointsByYear[year] = { ...midpoints };
+      });
+      parsed.midpointDefaultsVersion = midpointDefaultsVersion;
+    }
     parsed.requests = (parsed.requests || [])
       .filter((request) => !isStarterRequest(request))
       .map((request) => {
@@ -254,6 +262,7 @@ function loadState() {
     firstDayOnly: true,
     largeRaiseThreshold: 30,
     midpointYear: currentMidpointYear,
+    midpointDefaultsVersion,
     midpointsByYear: defaultMidpointsByYear,
     requests: [],
   };
@@ -1198,9 +1207,10 @@ function renderFormCalculations() {
   selectors.totalCashRaiseText.textContent = `Повышение: ${formatPercent(calculation.totalCashRaisePercent)}`;
   const raiseThreshold = Number(state.largeRaiseThreshold || 30);
   const triggeredByRaise = calculation.raisePercent > raiseThreshold;
-  selectors.salaryRaiseText.classList.toggle('is-positive', !triggeredByRaise && calculation.raisePercent > 0);
-  selectors.salaryRaiseText.classList.toggle('is-negative', !triggeredByRaise && calculation.raisePercent < 0);
-  selectors.salaryRaiseText.classList.toggle('is-over-threshold', triggeredByRaise);
+  const isSalaryRaiseWarning = calculation.raisePercent > 30;
+  selectors.salaryRaiseText.classList.toggle('is-positive', !isSalaryRaiseWarning && calculation.raisePercent > 0);
+  selectors.salaryRaiseText.classList.toggle('is-negative', !isSalaryRaiseWarning && calculation.raisePercent < 0);
+  selectors.salaryRaiseText.classList.toggle('is-over-threshold', isSalaryRaiseWarning);
   markDelta(selectors.totalCashRaiseText, calculation.totalCashRaisePercent);
   const triggeredByCompa = calculation.newCompa > 130;
   const needsOutOfPolicyComment = triggeredByRaise || triggeredByCompa;
@@ -1210,7 +1220,6 @@ function renderFormCalculations() {
   selectors.outOfPolicyLabel.textContent = triggerNotes.length
     ? `Обоснование повышения вне правил (${triggerNotes.join('; ')})`
     : 'Обоснование повышения вне правил';
-  selectors.salaryRaiseText.classList.toggle('is-over-threshold', triggeredByRaise);
   selectors.largeRaiseCommentBlock.classList.toggle('is-hidden', !needsOutOfPolicyComment);
   renderBudgetCalculations(calculation);
   renderBudgetPeriod();
