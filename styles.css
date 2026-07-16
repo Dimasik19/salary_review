@@ -92,6 +92,10 @@ textarea {
   display: none;
 }
 
+.brand-logo-t1 {
+  display: none;
+}
+
 .brand-text {
   font-weight: 700;
   font-size: 18px;
@@ -1496,5 +1500,306 @@ body.theme-agr .drawer-head {
 
   .detail-approval-row {
     grid-template-columns: 1fr;
+  }
+}
+
+/* T1 — light big-tech theme based on t1.ru */
+body.theme-t1 {
+  --red: #1daff7;
+  --red-dark: #0788ca;
+  --ink: #2a2d30;
+  --muted: #747b82;
+  --line: #dfe5e9;
+  --soft: #f3f4f4;
+  --panel: #ffffff;
+  --green: #168a70;
+  --amber: #a96b00;
+  --danger-bg: #fff1f1;
+  --shadow: 0 18px 50px rgba(42, 45, 48, 0.08);
+  background:
+    radial-gradient(circle at 100% 0, rgba(29, 175, 247, 0.13), transparent 30rem),
+    var(--soft);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body.theme-t1 .topbar {
+  min-height: 80px;
+  padding: 18px 32px;
+  border-bottom: 0;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 1px 0 rgba(42, 45, 48, 0.08);
+  backdrop-filter: blur(14px);
+}
+
+body.theme-t1 .brand {
+  align-items: center;
+  gap: 18px;
+}
+
+body.theme-t1 .brand:focus-visible {
+  outline-color: #1daff7;
+}
+
+body.theme-t1 .brand-logo-el5,
+body.theme-t1 .brand-logo-agr {
+  display: none;
+}
+
+body.theme-t1 .brand-logo-t1 {
+  display: block;
+  width: 82px;
+}
+
+body.theme-t1 .brand-text {
+  padding-left: 18px;
+  border-left: 1px solid #cfd5d9;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+body.theme-t1 .session-panel {
+  padding: 6px;
+  border-radius: 16px;
+  background: #f2f4f5;
+}
+
+body.theme-t1 .session-panel label {
+  margin-left: 8px;
+}
+
+body.theme-t1 main {
+  max-width: 1504px;
+  padding-top: 28px;
+}
+
+body.theme-t1 .hero-band {
+  position: relative;
+  min-height: 286px;
+  align-items: stretch;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background:
+    linear-gradient(90deg, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.92) 48%, rgba(255,255,255,0.22) 100%),
+    linear-gradient(135deg, #eefaff 0%, #cdefff 58%, #1daff7 100%);
+}
+
+body.theme-t1 .hero-band::after {
+  content: "+|";
+  position: absolute;
+  right: clamp(28px, 6vw, 96px);
+  top: 50%;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: clamp(120px, 18vw, 250px);
+  font-weight: 700;
+  line-height: 0.65;
+  letter-spacing: -0.14em;
+  transform: translateY(-48%);
+  pointer-events: none;
+}
+
+body.theme-t1 .hero-band > div:first-child {
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 38px 42px;
+}
+
+body.theme-t1 .hero-band h1 {
+  max-width: 760px;
+  font-size: clamp(48px, 6vw, 88px);
+  font-weight: 500;
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+}
+
+body.theme-t1 .eyebrow {
+  color: #0788ca;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+body.theme-t1 .hero-metrics {
+  z-index: 1;
+  align-self: end;
+  margin: 32px;
+  gap: 8px;
+  border: 0;
+  background: transparent;
+}
+
+body.theme-t1 .hero-metrics div {
+  min-height: 116px;
+  border: 1px solid rgba(255,255,255,0.75);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+}
+
+body.theme-t1 .hero-metrics span {
+  color: #2a2d30;
+  font-weight: 500;
+}
+
+body.theme-t1 .tabs {
+  gap: 8px;
+  margin: 28px 0 18px;
+  padding: 5px;
+  border: 0;
+  border-radius: 999px;
+  background: #e8ebed;
+  width: fit-content;
+}
+
+body.theme-t1 .tab {
+  min-height: 44px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  font-weight: 500;
+}
+
+body.theme-t1 .tab.is-active {
+  color: #fff;
+  background: #2a2d30;
+}
+
+body.theme-t1 .toolbar,
+body.theme-t1 .work-surface,
+body.theme-t1 .table-wrap,
+body.theme-t1 .condition-column,
+body.theme-t1 .budget-block,
+body.theme-t1 .approval-preview,
+body.theme-t1 .large-raise-block,
+body.theme-t1 .settings-section {
+  border-color: transparent;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+body.theme-t1 .toolbar {
+  padding: 18px;
+}
+
+body.theme-t1 input,
+body.theme-t1 select,
+body.theme-t1 textarea,
+body.theme-t1 .readonly-value,
+body.theme-t1 .detail-value {
+  border-color: #d6dde1;
+  border-radius: 12px;
+  background-color: #f8f9f9;
+}
+
+body.theme-t1 input:focus,
+body.theme-t1 select:focus,
+body.theme-t1 textarea:focus {
+  outline-color: rgba(29, 175, 247, 0.22);
+  border-color: #1daff7;
+  background: #fff;
+}
+
+body.theme-t1 .button,
+body.theme-t1 .icon-button,
+body.theme-t1 .status,
+body.theme-t1 .budget-pill,
+body.theme-t1 .stage-pill,
+body.theme-t1 .pdf-export-btn {
+  border-radius: 999px;
+}
+
+body.theme-t1 .button.primary {
+  color: #fff;
+  background: #1daff7;
+  border-color: #1daff7;
+}
+
+body.theme-t1 .button.primary:hover {
+  background: #0788ca;
+  border-color: #0788ca;
+}
+
+body.theme-t1 .button.secondary,
+body.theme-t1 .pdf-export-btn {
+  color: #2a2d30;
+  border-color: #cbd7de;
+  background: #fff;
+}
+
+body.theme-t1 th {
+  color: #2a2d30;
+  background: #eaf7fd;
+}
+
+body.theme-t1 tbody tr:hover {
+  background: #f1faff;
+}
+
+body.theme-t1 .new-conditions,
+body.theme-t1 .approval-preview,
+body.theme-t1 .budget-block {
+  border-top-color: #1daff7;
+}
+
+body.theme-t1 .range-upper {
+  background: #b9e8ff;
+}
+
+body.theme-t1 .range-lower {
+  background: #1daff7;
+}
+
+body.theme-t1 .midpoint-marker {
+  border-top-color: #0788ca;
+}
+
+body.theme-t1 .midpoint-marker span,
+body.theme-t1 .chart-label {
+  color: #0788ca;
+}
+
+body.theme-t1 .drawer-head {
+  color: #2a2d30;
+  border-bottom-color: #1daff7;
+  background: #eaf7fd;
+}
+
+@media (max-width: 900px) {
+  body.theme-t1 .topbar {
+    padding: 16px;
+  }
+
+  body.theme-t1 .brand-text {
+    font-size: 14px;
+  }
+
+  body.theme-t1 .hero-band > div:first-child {
+    min-height: 220px;
+    padding: 28px 24px;
+  }
+
+  body.theme-t1 .hero-band h1 {
+    font-size: clamp(40px, 12vw, 64px);
+  }
+
+  body.theme-t1 .hero-metrics {
+    margin: 0;
+    padding: 16px;
+  }
+
+  body.theme-t1 .hero-band::after {
+    top: 115px;
+    right: 24px;
+    font-size: 120px;
+  }
+
+  body.theme-t1 .tabs {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  body.theme-t1 .tab {
+    flex: 0 0 auto;
   }
 }

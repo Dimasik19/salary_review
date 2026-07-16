@@ -192,13 +192,16 @@ let selectedManager2Id = '';
 let editingDraftId = '';
 
 function applyTheme(theme) {
-  const nextTheme = theme === 'agr' ? 'agr' : 'classic';
+  const nextTheme = ['classic', 'agr', 't1'].includes(theme) ? theme : 'classic';
   document.body.classList.toggle('theme-agr', nextTheme === 'agr');
-  selectors.brandThemeToggle?.setAttribute('aria-label', nextTheme === 'agr' ? 'Переключить на классический дизайн' : 'Переключить на AGR дизайн');
+  document.body.classList.toggle('theme-t1', nextTheme === 't1');
+  const nextThemeLabel = { classic: 'AGR', agr: 'T1', t1: 'EL5' }[nextTheme];
+  selectors.brandThemeToggle?.setAttribute('aria-label', `Переключить на дизайн ${nextThemeLabel}`);
   localStorage.setItem(themeStorageKey, nextTheme);
 }
 
 function currentTheme() {
+  if (document.body.classList.contains('theme-t1')) return 't1';
   return document.body.classList.contains('theme-agr') ? 'agr' : 'classic';
 }
 
@@ -1767,7 +1770,8 @@ function exportOrgStructure() {
 
 function initEvents() {
   selectors.brandThemeToggle.addEventListener('click', () => {
-    applyTheme(currentTheme() === 'agr' ? 'classic' : 'agr');
+    const themes = ['classic', 'agr', 't1'];
+    applyTheme(themes[(themes.indexOf(currentTheme()) + 1) % themes.length]);
   });
   selectors.tabs.forEach((button) => button.addEventListener('click', () => switchTab(button.dataset.tab)));
   selectors.role.addEventListener('change', () => {
